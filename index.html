@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit I & IV: Detailed Solutions</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #ecf0f1;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+        .problem-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #3498db;
+        }
+        .question-header {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-toggle {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-toggle:hover {
+            background-color: #1abc9c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .solution {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #ecf0f1;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #e67e22;
+            margin-top: 15px;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        .explanation {
+            background-color: #f9f9f9;
+            padding: 10px 15px;
+            border-left: 3px solid #bdc3c7;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+        .math-block {
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .final-box {
+            background-color: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            color: #0e6655;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            var sol = document.getElementById(id);
+            var btn = document.getElementById('btn-' + id);
+            if (sol.style.display === "block") {
+                sol.style.display = "none";
+                btn.innerHTML = "View Detailed Solution";
+                btn.style.backgroundColor = "#3498db";
+            } else {
+                sol.style.display = "block";
+                btn.innerHTML = "Hide Solution";
+                btn.style.backgroundColor = "#e74c3c";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Differential Calculus & Vector Algebra</h1>
+    <p class="subtitle">Unit I & IV | Detailed Step-by-Step Solutions</p>
+
+    <!-- Q1 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q1: Limits Existence
+            <button id="btn-sol1" class="btn-toggle" onclick="toggleSolution('sol1')">View Detailed Solution</button>
+        </div>
+        <p>Show that the following limits do not exist:</p>
+        <ol>
+            <li>\(\lim_{x\to 1} [x]\) where \([x]\) is the greatest integer function.</li>
+            <li>\(\lim_{x\to 0} \frac{|x|}{x}\).</li>
+        </ol>
+
+        <div id="sol1" class="solution">
+            <div class="step-title">Part 1: The Greatest Integer Function</div>
+            <p class="explanation">To check if a limit exists at \(x=a\), we must check if the Left Hand Limit (LHL) equals the Right Hand Limit (RHL).</p>
+            
+            <p><strong>Left Hand Limit (LHL):</strong> As \(x \to 1^-\), \(x\) takes values slightly less than 1 (e.g., 0.9, 0.99).</p>
+            <div class="math-block">
+                $$ [0.99] = 0 \implies \lim_{x\to 1^-} [x] = 0 $$
+            </div>
+
+            <p><strong>Right Hand Limit (RHL):</strong> As \(x \to 1^+\), \(x\) takes values slightly greater than 1 (e.g., 1.01, 1.1).</p>
+            <div class="math-block">
+                $$ [1.01] = 1 \implies \lim_{x\to 1^+} [x] = 1 $$
+            </div>
+
+            <div class="final-box">
+                Since LHL (0) \(\neq\) RHL (1), the limit does not exist.
+            </div>
+
+            <div class="step-title">Part 2: Modulus Function</div>
+            <p class="explanation">The definition of \(|x|\) is \(-x\) when \(x < 0\) and \(x\) when \(x \ge 0\).</p>
+
+            <p><strong>LHL (As \(x \to 0^-\)):</strong> Here \(x\) is negative, so \(|x| = -x\).</p>
+            <div class="math-block">
+                $$ \lim_{x\to 0^-} \frac{-x}{x} = \lim_{x\to 0^-} (-1) = -1 $$
+            </div>
+
+            <p><strong>RHL (As \(x \to 0^+\)):</strong> Here \(x\) is positive, so \(|x| = x\).</p>
+            <div class="math-block">
+                $$ \lim_{x\to 0^+} \frac{x}{x} = \lim_{x\to 0^+} (1) = 1 $$
+            </div>
+
+            <div class="final-box">
+                Since \(-1 \neq 1\), the limit does not exist.
+            </div>
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q2: nth Derivative
+            <button id="btn-sol2" class="btn-toggle" onclick="toggleSolution('sol2')">View Detailed Solution</button>
+        </div>
+        <p>If \(y =(ax+b)^m\), then find \(y_n\).</p>
+
+        <div id="sol2" class="solution">
+            <div class="step-title">Step 1: Find the first few derivatives</div>
+            <p class="explanation">We use the chain rule: \(\frac{d}{dx}(u^m) = m u^{m-1} \cdot u'\).</p>
+            <div class="math-block">
+                $$ y_1 = m(ax+b)^{m-1} \cdot \frac{d}{dx}(ax+b) = m \cdot a \cdot (ax+b)^{m-1} $$
+                $$ y_2 = m(m-1)(ax+b)^{m-2} \cdot a \cdot a = m(m-1)a^2 (ax+b)^{m-2} $$
+                $$ y_3 = m(m-1)(m-2)a^3 (ax+b)^{m-3} $$
+            </div>
+
+            <div class="step-title">Step 2: Generalize the pattern</div>
+            <p class="explanation">Notice that for the \(n\)th derivative:</p>
+            <ul>
+                <li>The coefficient involves \(n\) terms: \(m(m-1)\dots(m-n+1)\).</li>
+                <li>The power of \(a\) is \(a^n\).</li>
+                <li>The power of the binomial is \((ax+b)^{m-n}\).</li>
+            </ul>
+
+            <div class="step-title">Step 3: Factorial Notation</div>
+            <p class="explanation">The term \(m(m-1)\dots(m-n+1)\) can be written as \(\frac{m!}{(m-n)!}\).</p>
+
+            <div class="final-box">
+                $$ y_n = \frac{m!}{(m-n)!} a^n (ax+b)^{m-n} $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q3 A -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q3 (Part A): Leibniz Theorem (\(e^{m\sin^{-1}x}\))
+            <button id="btn-sol3a" class="btn-toggle" onclick="toggleSolution('sol3a')">View Detailed Solution</button>
+        </div>
+        <p>If \(y =e^{m \sin^{-1}x}\), show that \((1 -x^2)y_{n+2} -(2n +1)xy_{n+1} -(n^2 +m^2)y_n =0\).</p>
+
+        <div id="sol3a" class="solution">
+            <div class="step-title">Step 1: Form the Differential Equation</div>
+            <p>Differentiate \(y\) with respect to \(x\):</p>
+            <div class="math-block">
+                $$ y_1 = e^{m \sin^{-1}x} \cdot m \cdot \frac{1}{\sqrt{1-x^2}} = \frac{my}{\sqrt{1-x^2}} $$
+            </div>
+            <p>Cross multiply to eliminate the fraction:</p>
+            <div class="math-block">
+                $$ \sqrt{1-x^2} y_1 = my $$
+            </div>
+            <p>Square both sides to remove the root (crucial step):</p>
+            <div class="math-block">
+                $$ (1-x^2)y_1^2 = m^2y^2 $$
+            </div>
+            <p>Differentiate again w.r.t \(x\):</p>
+            <div class="math-block">
+                $$ (1-x^2) \cdot 2y_1 y_2 + y_1^2 \cdot (-2x) = m^2 \cdot 2y y_1 $$
+            </div>
+            <p>Divide entire equation by \(2y_1\):</p>
+            <div class="math-block">
+                $$ (1-x^2)y_2 - x y_1 - m^2 y = 0 \quad \dots \text{(Eq. 1)} $$
+            </div>
+
+            <div class="step-title">Step 2: Apply Leibniz's Theorem</div>
+            <p class="explanation">We differentiate Eq. 1 \(n\) times using \((uv)_n = u v_n + n u_1 v_{n-1} + \frac{n(n-1)}{2} u_2 v_{n-2} \dots\)</p>
+            
+            <p><strong>Term 1: \((1-x^2)y_2\)</strong></p>
+            <ul>
+                <li>\(u = 1-x^2, v = y_2\)</li>
+                <li>Expansion: \((1-x^2)y_{n+2} + n(-2x)y_{n+1} + \frac{n(n-1)}{2}(-2)y_n\)</li>
+            </ul>
+
+            <p><strong>Term 2: \(-xy_1\)</strong></p>
+            <ul>
+                <li>\(u = x, v = y_1\)</li>
+                <li>Expansion: \(-[x y_{n+1} + n(1)y_n]\)</li>
+            </ul>
+
+            <p><strong>Term 3: \(-m^2 y\)</strong></p>
+            <ul>
+                <li>Expansion: \(-m^2 y_n\)</li>
+            </ul>
+
+            <div class="step-title">Step 3: Combine and Simplify</div>
+            <div class="math-block">
+                $$ (1-x^2)y_{n+2} - 2nx y_{n+1} - n(n-1)y_n - x y_{n+1} - n y_n - m^2 y_n = 0 $$
+            </div>
+            <p>Group coefficients of \(y_{n+1}\): \(-x(2n + 1)\)</p>
+            <p>Group coefficients of \(y_n\): \(-[n^2 - n + n + m^2] = -(n^2 + m^2)\)</p>
+
+            <div class="final-box">
+                $$ (1 -x^2)y_{n+2} -(2n +1)xy_{n+1} -(n^2 +m^2)y_n =0 $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q3 B -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q3 (Part B): Leibniz Theorem (\(\tan^{-1}x\))
+            <button id="btn-sol3b" class="btn-toggle" onclick="toggleSolution('sol3b')">View Detailed Solution</button>
+        </div>
+        <p>If \(y =\tan^{-1}x\), show that \((1 +x^2)y_{n+2} +2x(n +1)y_{n+1} +n(n +1)y_n =0\).</p>
+
+        <div id="sol3b" class="solution">
+            <div class="step-title">Step 1: Form the Differential Equation</div>
+            <div class="math-block">
+                $$ y_1 = \frac{1}{1+x^2} $$
+                $$ (1+x^2)y_1 = 1 $$
+            </div>
+            <p>Differentiate again:</p>
+            <div class="math-block">
+                $$ (1+x^2)y_2 + y_1(2x) = 0 $$
+            </div>
+
+            <div class="step-title">Step 2: Apply Leibniz Theorem (\(n\) times)</div>
+            <p><strong>Term 1: \((1+x^2)y_2\)</strong></p>
+            <div class="math-block">
+                $$ (1+x^2)y_{n+2} + n(2x)y_{n+1} + \frac{n(n-1)}{2}(2)y_n $$
+                $$ = (1+x^2)y_{n+2} + 2nx y_{n+1} + n(n-1)y_n $$
+            </div>
+            <p><strong>Term 2: \(2x y_1\)</strong> (Keeping 2 constant outside)</p>
+            <div class="math-block">
+                $$ 2[x y_{n+1} + n(1)y_n] = 2x y_{n+1} + 2n y_n $$
+            </div>
+
+            <div class="step-title">Step 3: Collect Terms</div>
+            <p>Summing the expansions:</p>
+            <div class="math-block">
+                $$ (1+x^2)y_{n+2} + [2nx + 2x]y_{n+1} + [n(n-1) + 2n]y_n = 0 $$
+            </div>
+            <p>Simplify \(y_{n+1}\) coeff: \(2x(n+1)\)</p>
+            <p>Simplify \(y_n\) coeff: \(n^2 - n + 2n = n^2 + n = n(n+1)\)</p>
+
+            <div class="final-box">
+                $$ (1 +x^2)y_{n+2} +2x(n +1)y_{n+1} +n(n +1)y_n =0 $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q4: Maxima and Minima
+            <button id="btn-sol4" class="btn-toggle" onclick="toggleSolution('sol4')">View Detailed Solution</button>
+        </div>
+        <p>Find the maximum and minimum values of:</p>
+        <p>1. \(y = x^3 - 3x^2 - 9x + 12\)</p>
+        <p>2. \(y = 2x^3 - 21x^2 + 36x - 20\)</p>
+
+        <div id="sol4" class="solution">
+            <div class="step-title">Problem 1: \(y = x^3 - 3x^2 - 9x + 12\)</div>
+            <p><strong>Step A: Find Critical Points (\(dy/dx = 0\))</strong></p>
+            <div class="math-block">
+                $$ \frac{dy}{dx} = 3x^2 - 6x - 9 $$
+                $$ 3(x^2 - 2x - 3) = 0 \implies 3(x-3)(x+1) = 0 $$
+            </div>
+            <p>Critical points: \(x = 3\) and \(x = -1\).</p>
+
+            <p><strong>Step B: Second Derivative Test (\(d^2y/dx^2\))</strong></p>
+            <div class="math-block">
+                $$ \frac{d^2y}{dx^2} = 6x - 6 $$
+            </div>
+            <ul>
+                <li>At \(x = -1\): \(6(-1) - 6 = -12\) (Negative \(\implies\) Maxima)</li>
+                <li>At \(x = 3\): \(6(3) - 6 = 12\) (Positive \(\implies\) Minima)</li>
+            </ul>
+
+            <p><strong>Step C: Calculate Values</strong></p>
+            <ul>
+                <li>Max Value (\(x=-1\)): \((-1)^3 - 3(-1)^2 - 9(-1) + 12 = 17\)</li>
+                <li>Min Value (\(x=3\)): \((3)^3 - 3(3)^2 - 9(3) + 12 = -15\)</li>
+            </ul>
+
+            <hr>
+
+            <div class="step-title">Problem 2: \(y = 2x^3 - 21x^2 + 36x - 20\)</div>
+            <p><strong>Step A: Find Critical Points</strong></p>
+            <div class="math-block">
+                $$ \frac{dy}{dx} = 6x^2 - 42x + 36 = 6(x^2 - 7x + 6) $$
+                $$ 6(x-6)(x-1) = 0 \implies x = 6, 1 $$
+            </div>
+
+            <p><strong>Step B: Second Derivative Test</strong></p>
+            <div class="math-block">
+                $$ \frac{d^2y}{dx^2} = 12x - 42 $$
+            </div>
+            <ul>
+                <li>At \(x = 1\): \(12 - 42 = -30\) (Max)</li>
+                <li>At \(x = 6\): \(72 - 42 = 30\) (Min)</li>
+            </ul>
+
+            <p><strong>Step C: Calculate Values</strong></p>
+            <div class="final-box">
+                Max Value (at \(x=1\)) = -3 <br>
+                Min Value (at \(x=6\)) = -128
+            </div>
+        </div>
+    </div>
+
+    <!-- Q5 & Q6 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q5 & Q6: Taylor's Series Expansions
+            <button id="btn-sol56" class="btn-toggle" onclick="toggleSolution('sol56')">View Detailed Solution</button>
+        </div>
+        <p>5. Expansion of \(f(x) = e^x\) in powers of \(x\).</p>
+        <p>6. Expansion of \(f(x) = \sin x\) in powers of \((x - \frac{\pi}{2})\).</p>
+
+        <div id="sol56" class="solution">
+            <div class="step-title">Q5: \(e^x\) (Maclaurin Series)</div>
+            <p class="explanation">Expansion in powers of \(x\) means expansion about \(a=0\).</p>
+            <div class="math-block">
+                $$ f(x) = f(0) + xf'(0) + \frac{x^2}{2!}f''(0) + \dots $$
+            </div>
+            <ul>
+                <li>\(f(x) = e^x \implies f(0) = 1\)</li>
+                <li>\(f'(x) = e^x \implies f'(0) = 1\)</li>
+                <li>In general, \(f^{(n)}(0) = 1\)</li>
+            </ul>
+            <div class="final-box">
+                $$ e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots + \frac{x^n}{n!} + \dots $$
+            </div>
+
+            <div class="step-title">Q6: \(\sin x\) about \(\frac{\pi}{2}\)</div>
+            <p class="explanation">We use Taylor's series with \(a = \frac{\pi}{2}\).</p>
+            <div class="math-block">
+                $$ f(x) = f(a) + (x-a)f'(a) + \frac{(x-a)^2}{2!}f''(a) + \dots $$
+            </div>
+            <p>Derivatives evaluated at \(x = \pi/2\):</p>
+            <ul>
+                <li>\(f(x) = \sin x \to \sin(\pi/2) = 1\)</li>
+                <li>\(f'(x) = \cos x \to \cos(\pi/2) = 0\)</li>
+                <li>\(f''(x) = -\sin x \to -\sin(\pi/2) = -1\)</li>
+                <li>\(f'''(x) = -\cos x \to -\cos(\pi/2) = 0\)</li>
+                <li>\(f^{(4)}(x) = \sin x \to \sin(\pi/2) = 1\)</li>
+            </ul>
+            <div class="final-box">
+                $$ \sin x = 1 - \frac{1}{2!}\left(x-\frac{\pi}{2}\right)^2 + \frac{1}{4!}\left(x-\frac{\pi}{2}\right)^4 - \dots $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q7: Rolle's Theorem Verification
+            <button id="btn-sol7" class="btn-toggle" onclick="toggleSolution('sol7')">View Detailed Solution</button>
+        </div>
+        <p>Verify Rolle’s theorem for \(f(x) = 2x^3 + x^2 - 4x - 2\) on \([-\sqrt{2}, \sqrt{2}]\).</p>
+
+        <div id="sol7" class="solution">
+            <div class="step-title">Step 1: Check Conditions</div>
+            <ol>
+                <li>\(f(x)\) is a polynomial, so it is continuous on \([-\sqrt{2}, \sqrt{2}]\) and differentiable on \((-\sqrt{2}, \sqrt{2})\).</li>
+                <li>Check endpoints:
+                    $$ f(\sqrt{2}) = 2(2\sqrt{2}) + 2 - 4\sqrt{2} - 2 = 0 $$
+                    $$ f(-\sqrt{2}) = 2(-2\sqrt{2}) + 2 - 4(-\sqrt{2}) - 2 = -4\sqrt{2} + 4\sqrt{2} = 0 $$
+                    Since \(f(a) = f(b)\), Rolle's theorem applies.
+                </li>
+            </ol>
+
+            <div class="step-title">Step 2: Find \(c\)</div>
+            <p>We need \(c\) such that \(f'(c) = 0\).</p>
+            <div class="math-block">
+                $$ f'(x) = 6x^2 + 2x - 4 $$
+                $$ 6c^2 + 2c - 4 = 0 \implies 3c^2 + c - 2 = 0 $$
+            </div>
+            <p>Factorizing using quadratic formula or splitting middle term:</p>
+            <div class="math-block">
+                $$ (3c - 2)(c + 1) = 0 $$
+                $$ c = \frac{2}{3} \quad \text{or} \quad c = -1 $$
+            </div>
+
+            <div class="step-title">Step 3: Verification</div>
+            <p>Interval is \((-\sqrt{2}, \sqrt{2}) \approx (-1.414, 1.414)\).</p>
+            <ul>
+                <li>\(c = 2/3 \approx 0.66\) is inside.</li>
+                <li>\(c = -1\) is inside.</li>
+            </ul>
+            <div class="final-box">Rolle's Theorem Verified.</div>
+        </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q8: Lagrange's MVT & Euler's Theorem
+            <button id="btn-sol8" class="btn-toggle" onclick="toggleSolution('sol8')">View Detailed Solution</button>
+        </div>
+        <p>1. Verify Lagrange's MVT for \(f(x) = x(x -1)(x -2)\) on \([0, 1/2]\).</p>
+        <p>2. Apply Euler's theorem for \(u = \frac{x^2y^2}{x+y}\).</p>
+
+        <div id="sol8" class="solution">
+            <div class="step-title">Part 1: Lagrange's MVT</div>
+            <p>Formula: \(f'(c) = \frac{f(b)-f(a)}{b-a}\).</p>
+            <p>\(f(x) = x^3 - 3x^2 + 2x\). \(f'(x) = 3x^2 - 6x + 2\).</p>
+            <ul>
+                <li>\(a = 0 \implies f(0) = 0\)</li>
+                <li>\(b = 0.5 \implies f(0.5) = 0.5(-0.5)(-1.5) = 0.375\)</li>
+            </ul>
+            <div class="math-block">
+                $$ \frac{f(b)-f(a)}{b-a} = \frac{0.375 - 0}{0.5} = 0.75 $$
+            </div>
+            <p>Set \(f'(c) = 0.75\):</p>
+            <div class="math-block">
+                $$ 3c^2 - 6c + 2 = 0.75 \implies 3c^2 - 6c + 1.25 = 0 $$
+            </div>
+            <p>Using quadratic formula, \(c \approx 0.236\). This lies in \((0, 0.5)\).</p>
+
+            <div class="step-title">Part 2: Euler's Theorem</div>
+            <p><strong>Step A: Check Homogeneity</strong></p>
+            <p>Degree of Numerator \((x^2y^2)\) is \(2+2=4\).</p>
+            <p>Degree of Denominator \((x+y)\) is \(1\).</p>
+            <p>Degree of function \(n = 4 - 1 = 3\).</p>
+
+            <p><strong>Step B: Apply Theorems</strong></p>
+            <p>1. First Order: \(x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = nu = 3u\).</p>
+            <p>2. Second Order Identity for Homogeneous functions:</p>
+            <div class="math-block">
+                $$ x^2\frac{\partial^2 u}{\partial x^2} + 2xy\frac{\partial^2 u}{\partial x \partial y} + y^2\frac{\partial^2 u}{\partial y^2} = n(n-1)u $$
+            </div>
+            <p>Substituting \(n=3\):</p>
+            <div class="final-box">
+                $$ \text{LHS} = 3(3-1)u = 6u $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q9: Divergence and Curl
+            <button id="btn-sol9" class="btn-toggle" onclick="toggleSolution('sol9')">View Detailed Solution</button>
+        </div>
+        <p>Find div and curl of \(\vec{v} = x^2yz \hat{i} + 3xy^2 \hat{j} + (xz - yz) \hat{k}\) at \((1, -1, 1)\).</p>
+
+        <div id="sol9" class="solution">
+            <div class="step-title">1. Divergence (\(\nabla \cdot \vec{v}\))</div>
+            <p>Scalar product of del operator and vector.</p>
+            <div class="math-block">
+                $$ \frac{\partial}{\partial x}(x^2yz) + \frac{\partial}{\partial y}(3xy^2) + \frac{\partial}{\partial z}(xz - yz) $$
+                $$ = (2xyz) + (6xy) + (x - y) $$
+            </div>
+            <p>At \((1, -1, 1)\):</p>
+            <div class="math-block">
+                $$ 2(1)(-1)(1) + 6(1)(-1) + (1 - (-1)) $$
+                $$ = -2 - 6 + 2 = -6 $$
+            </div>
+
+            <div class="step-title">2. Curl (\(\nabla \times \vec{v}\))</div>
+            <p>Determinant method:</p>
+            <div class="math-block">
+                $$ \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ \partial_x & \partial_y & \partial_z \\ x^2yz & 3xy^2 & xz-yz \end{vmatrix} $$
+            </div>
+            <ul>
+                <li>\(\hat{i}\): \(\partial_y(xz-yz) - \partial_z(3xy^2) = -z - 0 = -z\)</li>
+                <li>\(\hat{j}\): \(-[\partial_x(xz-yz) - \partial_z(x^2yz)] = -[z - x^2y] = x^2y - z\)</li>
+                <li>\(\hat{k}\): \(\partial_x(3xy^2) - \partial_y(x^2yz) = 3y^2 - x^2z\)</li>
+            </ul>
+            <p>At \((1, -1, 1)\):</p>
+            <div class="final-box">
+                $$ \vec{Curl} = -1\hat{i} + (-1 - 1)\hat{j} + (3 - 1)\hat{k} = -\hat{i} - 2\hat{j} + 2\hat{k} $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q10: Coplanar Vectors
+            <button id="btn-sol10" class="btn-toggle" onclick="toggleSolution('sol10')">View Detailed Solution</button>
+        </div>
+        <p>Find \(p\) if \(\vec{a} = \hat{i} - \hat{j} + \hat{k}\), \(\vec{b} = \hat{i} + 2\hat{j} - \hat{k}\), and \(\vec{c} = 3\hat{i} + p\hat{j} + 5\hat{k}\) are coplanar.</p>
+
+        <div id="sol10" class="solution">
+            <div class="step-title">Concept</div>
+            <p class="explanation">Vectors are coplanar if the volume of the parallelepiped formed by them is zero. This means their scalar triple product \([\vec{a}\vec{b}\vec{c}] = 0\).</p>
+
+            <div class="step-title">Calculation</div>
+            <div class="math-block">
+                $$ \begin{vmatrix} 1 & -1 & 1 \\ 1 & 2 & -1 \\ 3 & p & 5 \end{vmatrix} = 0 $$
+            </div>
+            <p>Expanding along the first row:</p>
+            <div class="math-block">
+                $$ 1[(2)(5) - (-1)(p)] - (-1)[(1)(5) - (-1)(3)] + 1[(1)(p) - (2)(3)] = 0 $$
+                $$ 1[10 + p] + 1[5 + 3] + 1[p - 6] = 0 $$
+                $$ 10 + p + 8 + p - 6 = 0 $$
+                $$ 2p + 12 = 0 $$
+            </div>
+            <div class="final-box">
+                $$ p = -6 $$
+            </div>
+        </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="problem-card">
+        <div class="question-header">
+            Q11: Unit Normal to Surface
+            <button id="btn-sol11" class="btn-toggle" onclick="toggleSolution('sol11')">View Detailed Solution</button>
+        </div>
+        <p>Find the unit normal to \(x^3 - y^3 + 3xyz = 1\) at \((1,2,-1)\).</p>
+
+        <div id="sol11" class="solution">
+            <div class="step-title">Step 1: Find the Gradient (\(\nabla \phi\))</div>
+            <p>The normal vector to a surface \(\phi(x,y,z) = c\) is given by the gradient.</p>
+            <p>\(\phi = x^3 - y^3 + 3xyz\)</p>
+            <div class="math-block">
+                $$ \nabla \phi = \frac{\partial \phi}{\partial x}\hat{i} + \frac{\partial \phi}{\partial y}\hat{j} + \frac{\partial \phi}{\partial z}\hat{k} $$
+                $$ = (3x^2 + 3yz)\hat{i} + (-3y^2 + 3xz)\hat{j} + (3xy)\hat{k} $$
+            </div>
+
+            <div class="step-title">Step 2: Evaluate at \((1, 2, -1)\)</div>
+            <ul>
+                <li>\(\hat{i}\) component: \(3(1)^2 + 3(2)(-1) = 3 - 6 = -3\)</li>
+                <li>\(\hat{j}\) component: \(-3(2)^2 + 3(1)(-1) = -12 - 3 = -15\)</li>
+                <li>\(\hat{k}\) component: \(3(1)(2) = 6\)</li>
+            </ul>
+            <p>Normal Vector \(\vec{n} = -3\hat{i} - 15\hat{j} + 6\hat{k}\).</p>
+
+            <div class="step-title">Step 3: Find Unit Normal</div>
+            <p>Magnitude \(|\vec{n}| = \sqrt{(-3)^2 + (-15)^2 + 6^2} = \sqrt{9 + 225 + 36} = \sqrt{270}\).</p>
+            <p>Simplify \(\sqrt{270} = \sqrt{9 \times 30} = 3\sqrt{30}\).</p>
+            <div class="final-box">
+                $$ \hat{n} = \frac{\vec{n}}{|\vec{n}|} = \frac{-3\hat{i} - 15\hat{j} + 6\hat{k}}{3\sqrt{30}} = \frac{-\hat{i} - 5\hat{j} + 2\hat{k}}{\sqrt{30}} $$
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
